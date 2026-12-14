@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}巡检总览 · 数据资产目录与质量巡检助手{% endblock %}
+{% block h1 %}巡检总览{% endblock %}
+{% block sub %}v2 全量口径：4 张表 / 39 字段 / {{ V2.rules|length }} 条规则 / {{ "{:,}".format(V2.issues_count) }} 条问题 · 基准日 {{ D.meta.baseline }}{% endblock %}
+{% block body %}
+
+<div class="grid g4">
+  <div class="kpi"><div class="lab">v2 综合质量分</div><div class="val">{{ V2.total }}<small>分</small></div>
+    <div class="note">v1 {{ V1.total }} 分 · 可比口径 {{ COMP.total }} 分</div></div>
+  <div class="kpi"><div class="lab">问题条目</div><div class="val">{{ "{:,}".format(V2.issues_count) }}<small>条</small></div>
+    <div class="note">其中高严重 {{ "{:,}".format(V2.issues_by_sev.get('高',0)) }} 条 · 重复冗余行 {{ RISK.dup_rows }} 行</div></div>
+  <div class="kpi"><div class="lab">金额勾稽差异（绝对值和）</div><div class="val">{{ "{:,.0f}".format(RISK.gap_abs) }}<small>元</small></div>
+    <div class="note">{{ RISK.gap_rows }} 行实付与单价×数量×折扣不符</div></div>
+  <div class="kpi"><div class="lab">退款双向不勾稽</div><div class="val">{{ "{:,}".format(RISK.status_conflict_rows) }}<small>笔</small></div>
+    <div class="note">另有 {{ "{:,}".format(RISK.refunded_no_flow_rows) }} 行『已退款』无退款流水</div></div>
+</div>
+
+<div class="split" style="margin-top:16px">
+  <div class="card">
+    <h2>六个质量维度的得分 <small>按维度权重加权（完整性 25 / 一致性 25 / 有效性 20 / 唯一性 15 / 参照完整性 10 / 及时性 5）</small></h2>
+    {% for d, s1, s2 in dims %}
+    <div class="hb"><div class="lb">{{ d }}</div>
+      <div class="bar"><i style="width:{{ s2 }}%"></i></div>
+      <div class="vl">{{ s2 }}</div></div>
+    {% endfor %}
+    <div class="note">同一条形对比 v1 与 v2 见「v1 / v2 差异」页；总分对权重不敏感（±10pp 影响 ≤0.34 分），
+      因此整改优先级按<b>风险敞口</b>而非分数排序。</div>
+  </div>
+  <div class="card">
+    <h2>四张表的资产与质量问题 <small>记录数取对数比较</small></h2>
+    <table>
+      <thead><tr><th>表</th><th class="num">记录数</th><th class="num">字段</th><th class="num">问题</th><th class="num">表分</th></tr></thead>
+      <tbody>
+      {% for t in tables %}
+      <tr><td><a href="{{ url_for('table_detail', name=t.name) }}">{{ t.cn }}</a><br><span class="mono muted">{{ t.name }}</span></td>
+        <td class="num">{{ "{:,}".format(t.rows) }}</td><td class="num">{{ t.cols }}</td>
+        <td class="num">{{ "{:,}".format(t.issues) }}</td>
+        <td class="num">{{ t.score if t.score is not none else '—' }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="note">粒度：订单表一行 = 一个订单行（<b>order_id + line_no</b> 联合主键），
+      客户/商品表一行 = 一个客户/SKU。</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>高优先级问题（按严重级别） <small>全部问题见「问题台账」，可按行号回到源表</small></h2>
+  <table>
+    <thead><tr><th>编号</th><th>表</th><th>字段</th><th>定位</th><th>行号</th><th>问题</th><th>级别</th><th>证据</th></tr></thead>
+    <tbody>
+    {% for i in top %}
+    <tr><td class="mono">{{ i['问题编号'] }}</td><td>{{ TAB_CN.get(i['表名'], i['表名']) }}</td>
+      <td class="mono">{{ i['字段名'] }}</td><td class="mono">{{ i['定位'] }}</td>
+      <td class="num">{{ i['行号'] }}</td><td>{{ i['问题类型'] }}</td>
+      <td><span class="tag {{ 't-high' if i['严重级别']=='高' else ('t-mid' if i['严重级别']=='中' else 't-low') }}">{{ i['严重级别'] }}</span></td>
+      <td class="muted">{{ i['证据'] }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

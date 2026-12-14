@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}数据资产目录与质量巡检助手{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="brand"><b>云栖生活 · 数据治理</b><span>数据资产目录与质量巡检助手 v2.0</span></div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'on' if request.path=='/dashboard' }}">巡检总览</a>
+      <a href="{{ url_for('catalog') }}" class="{{ 'on' if request.path.startswith('/catalog') or request.path.startswith('/table') }}">资产目录</a>
+      <a href="{{ url_for('search') }}" class="{{ 'on' if request.path=='/search' }}">字段检索</a>
+      <a href="{{ url_for('dictionary') }}" class="{{ 'on' if request.path=='/dictionary' }}">数据字典</a>
+      <a href="{{ url_for('rules') }}" class="{{ 'on' if request.path=='/rules' }}">质量规则</a>
+      <a href="{{ url_for('issues') }}" class="{{ 'on' if request.path=='/issues' }}">问题台账</a>
+      <a href="{{ url_for('lineage') }}" class="{{ 'on' if request.path=='/lineage' }}">血缘关系</a>
+      <a href="{{ url_for('diff') }}" class="{{ 'on' if request.path=='/diff' }}">v1 / v2 差异</a>
+      <a href="{{ url_for('reconcile') }}" class="{{ 'on' if request.path=='/reconcile' }}">人工对账</a>
+    </nav>
+    <div class="foot">巡检基准日 {{ D.meta.baseline }}<br>随机种子 {{ D.meta.seed }}<br>{{ D.meta.sid }} {{ D.meta.student }}</div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1>{% block h1 %}{% endblock %}</h1>
+        <div class="sub">{% block sub %}{% endblock %}</div>
+      </div>
+      <div class="who">{{ user }} · <a href="{{ url_for('logout') }}">退出</a></div>
+    </div>
+    {% block body %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

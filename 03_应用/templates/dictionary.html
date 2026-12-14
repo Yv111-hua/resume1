@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}数据字典{% endblock %}
+{% block h1 %}数据字典（{{ rows|length }} 个字段）{% endblock %}
+{% block sub %}模板 9 项属性全覆盖：业务含义 / 数据类型 / 是否必填 / 取值范围 / 来源系统 / 责任人 / 更新频率 / 敏感级别 / 判断依据{% endblock %}
+{% block body %}
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="搜索字段名或业务含义">
+  <button type="submit">检索</button>
+  {% if q %}<a href="{{ url_for('dictionary') }}" class="muted">清除</a>{% endif %}
+</form>
+<div class="card">
+  <table>
+    <thead><tr><th>表</th><th>字段</th><th>业务含义</th><th>类型</th><th>必填</th><th>取值范围/约束</th><th>来源</th><th>责任人</th><th>频率</th><th>敏感</th><th>判断依据</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr><td class="mono">{{ r['表名'] }}</td><td class="mono">{{ r['字段名'] }}</td><td>{{ r['业务含义'] }}</td>
+      <td class="muted">{{ r['数据类型'] }}</td><td class="muted">{{ r['是否必填'] }}</td>
+      <td class="muted">{{ r['取值范围或约束'] }}</td><td class="muted">{{ r['来源系统'] }}</td>
+      <td class="muted">{{ r['责任人'] }}</td><td class="muted">{{ r['更新频率'] }}</td>
+      <td><span class="tag {{ 't-high' if r['敏感级别']=='高' else ('t-mid' if r['敏感级别']=='中' else 't-low') }}">{{ r['敏感级别'] }}</span></td>
+      <td class="muted" style="font-size:12px">{{ r['判断依据'] }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

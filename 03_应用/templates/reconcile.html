@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block h1 %}人工台账 × 机器巡检对账{% endblock %}
+{% block sub %}对账单元：40 行抽样 × 六类问题 = 240 格 · 抽样命令 pandas.sample(n=40, random_state=20261015){% endblock %}
+{% block body %}
+<div class="split">
+  <div class="card"><h2>对账汇总（复核版）</h2>
+    <table><thead><tr><th>类别</th><th class="num">人工</th><th class="num">机器</th><th class="num">命中</th><th class="num">漏报</th><th class="num">误报</th><th class="num">检出率</th></tr></thead>
+    <tbody>{% for r in rec.final %}<tr><td>{{ r['问题类别'] }}</td><td class="num">{{ r['人工标记数'] }}</td><td class="num">{{ r['机器命中数'] }}</td>
+      <td class="num">{{ r['命中'] }}</td><td class="num">{{ r['漏报'] }}</td><td class="num">{{ r['误报'] }}</td>
+      <td class="num">{{ r['检出率%'] }}%</td></tr>{% endfor %}</tbody></table>
+    <div class="note">初版手算有 2 处漏报（重复组两行都标）与 1 处误报（渠道尾随空格被 strip 掉），
+      对账后按原始字节复核并修订，复核版检出率 100%、误报 0。</div>
+  </div>
+  <div class="card"><h2>初版 vs 复核版</h2>
+    <table><thead><tr><th>口径</th><th class="num">人工</th><th class="num">命中</th><th class="num">漏报</th><th class="num">误报</th><th class="num">检出率</th></tr></thead>
+    <tbody>
+      {% for name, rows in [('初版（第一遍手算）', rec.initial), ('复核版（对账后）', rec.final)] %}
+      <tr><td>{{ name }}</td><td class="num">{{ rows[-1]['人工标记数'] }}</td><td class="num">{{ rows[-1]['命中'] }}</td>
+        <td class="num">{{ rows[-1]['漏报'] }}</td><td class="num">{{ rows[-1]['误报'] }}</td>
+        <td class="num">{{ rows[-1]['检出率%'] }}%</td></tr>
+      {% endfor %}
+    </tbody></table>
+    <div class="note">复核后一致率 {{ rec.final[-1]['一致率%'] }}%（{{ rec.final[-1]['一致格数'] }}/240 格）。</div>
+  </div>
+</div>
+<div class="card">
+  <h2>40 行人工问题台账（{{ sample|length }} 行，{{ rec.hand_issue_rows }} 行有问题）</h2>
+  <div style="max-height:520px;overflow:auto">
+  <table>
+    <thead><tr><th class="num">#</th><th class="num">行号</th><th>订单号</th><th class="num">行</th><th>下单日期</th><th>渠道</th>
+      <th class="num">数量</th><th class="num">单价</th><th class="num">折扣</th><th class="num">实付</th>
+      <th class="num">空值</th><th class="num">重复</th><th class="num">孤儿</th><th class="num">格式</th><th class="num">金额</th><th class="num">倒挂</th><th>说明</th></tr></thead>
+    <tbody>
+    {% for r in sample %}
+    <tr><td class="num">{{ r['抽样序号'] }}</td><td class="num">{{ r['源文件行号'] }}</td>
+      <td class="mono">{{ r['order_id'] }}</td><td class="num">{{ r['line_no'] }}</td><td class="mono">{{ r['order_date'] }}</td>
+      <td class="mono">{{ r['channel'] }}</td><td class="num">{{ r['quantity'] }}</td><td class="num">{{ r['unit_price'] }}</td>
+      <td class="num">{{ r['discount_rate'] }}</td><td class="num">{{ r['pay_amount'] }}</td>
+      {% for c in ['空值','重复','孤儿外键','格式不一致','金额异常','时间倒挂'] %}
+      <td class="num">{{ '●' if r[c+'标记']=='1' else '' }}</td>{% endfor %}
+      <td class="muted" style="font-size:12px">{{ r['问题说明'] }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

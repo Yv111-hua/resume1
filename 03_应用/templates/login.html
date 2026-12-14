@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 数据资产目录与质量巡检助手</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="login-wrap">
+  <form class="login" method="post">
+    <h1>数据资产目录与质量巡检助手</h1>
+    <p class="sub">云栖生活用品有限公司 · 数据治理专项（题目A）</p>
+    <label>账号（学号）</label>
+    <input type="text" name="username" value="20230001" autocomplete="username">
+    <label>密码</label>
+    <input type="password" name="password" value="dq2026" autocomplete="current-password">
+    <button type="submit">登 录</button>
+    {% if err %}<div class="err">{{ err }}</div>{% endif %}
+    <div class="hint">演示账号：<b>20230001</b>　密码：<b>dq2026</b><br>
+    本工具离线运行，数据仅来自课程素材包 90_原始数据/。</div>
+  </form>
+</div>
+</body></html>

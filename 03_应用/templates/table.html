@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ t.cn }}{% endblock %}
+{% block h1 %}{{ t.cn }}（{{ t.name }}）{% endblock %}
+{% block sub %}{{ t.rows }} 行 × {{ t.fields|length }} 字段 · 来源 {{ t.system }} · 本表问题 {{ n_issues }} 条{% endblock %}
+{% block body %}
+<div class="grid g3">
+  <div class="card"><h2>粒度与主键</h2><p>{{ t.grain }}</p><p class="muted">主键：{{ t.pk }}</p><p class="muted">{{ t.keys }}</p></div>
+  <div class="card"><h2>关联与血缘</h2>
+    {% for l in links %}<p style="margin:4px 0">{{ l.src }} <span class="arrow">→</span> {{ l.dst }}<br>
+      <span class="muted" style="font-size:12px">{{ l.keys }}（{{ l.card }}）· {{ l.note }}</span></p>{% endfor %}
+    <p class="muted">状态：{{ links[0].status if links else '—' }}</p></div>
+  <div class="card"><h2>问题构成</h2>
+    {% for k, v in by_type %}<div class="hb"><div class="lb" style="width:120px;flex:0 0 120px">{{ k }}</div>
+      <div class="bar"><i style="width:{{ (v / by_type[0][1] * 100)|round(1) }}%"></i></div><div class="vl">{{ v }}</div></div>{% endfor %}
+    {% if not by_type %}<p class="muted">无问题记录。</p>{% endif %}</div>
+</div>
+<div class="card">
+  <h2>字段清单（含判断依据） <small>共 {{ t.fields|length }} 个字段</small></h2>
+  <table>
+    <thead><tr><th>字段名</th><th>业务含义</th><th>类型</th><th>必填</th><th>取值范围/约束</th><th>敏感</th><th>判断依据</th></tr></thead>
+    <tbody>
+    {% for f in t.fields %}
+    <tr><td class="mono">{{ f['字段名'] }}</td><td>{{ f['业务含义'] }}</td><td class="muted">{{ f['数据类型'] }}</td>
+      <td class="muted">{{ f['是否必填'] }}</td><td class="muted">{{ f['取值范围或约束'] }}</td>
+      <td><span class="tag {{ 't-high' if f['敏感级别']=='高' else ('t-mid' if f['敏感级别']=='中' else 't-low') }}">{{ f['敏感级别'] }}</span></td>
+      <td class="muted" style="font-size:12px">{{ f['判断依据'] }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

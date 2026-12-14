@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.DS_Store
+02_分析/中间结果/*.json.bak

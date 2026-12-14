@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block h1 %}v1 与 v2 差异{% endblock %}
+{% block sub %}变更响应：新增退款表、客户表新增两字段、渠道枚举改名 · 分数变化全部来自口径扩展{% endblock %}
+{% block body %}
+<div class="grid g4">
+  <div class="kpi"><div class="lab">v1 总分（26 条规则）</div><div class="val">{{ V1.total }}<small>分</small></div><div class="note">原始 3 表</div></div>
+  <div class="kpi"><div class="lab">v2 可比口径</div><div class="val">{{ COMP.total }}<small>分</small></div><div class="note">26 条旧规则 × v2 数据</div></div>
+  <div class="kpi"><div class="lab">v2 全量（35 条规则）</div><div class="val">{{ V2.total }}<small>分</small></div><div class="note">含新表与新字段</div></div>
+  <div class="kpi"><div class="lab">新增问题</div><div class="val">{{ "{:,}".format(V2.issues_count - V1.issues_count) }}<small>条</small></div><div class="note">新表/新字段/双向勾稽</div></div>
+</div>
+<div class="card" style="margin-top:16px">
+  <h2>差异表</h2>
+  <table>
+    <thead><tr><th>项目</th><th>v1</th><th>v2</th><th>说明</th></tr></thead>
+    <tbody>{% for d in diff %}<tr><td>{{ d['项目'] }}</td><td>{{ d['v1'] }}</td><td>{{ d['v2'] }}</td><td class="muted">{{ d['说明'] }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+<div class="split">
+  <div class="card"><h2>新增规则 {{ new_rules|length }} 条</h2>
+    <table><thead><tr><th>编号</th><th>规则</th><th>表</th><th class="num">命中</th></tr></thead><tbody>
+    {% for r in new_rules %}<tr><td class="mono">{{ r.rule_id }}</td><td>{{ r.rule_name }}</td><td class="mono">{{ r.table }}</td>
+      <td class="num">{{ "{:,}".format(r.hits) }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  <div class="card"><h2>命中数变化的旧规则</h2>
+    <table><thead><tr><th>编号</th><th>规则</th><th class="num">v1</th><th class="num">v2</th></tr></thead><tbody>
+    {% for a, b in changed %}<tr><td class="mono">{{ a.rule_id }}</td><td>{{ a.rule_name }}</td>
+      <td class="num">{{ "{:,}".format(a.hits) }}</td><td class="num">{{ "{:,}".format(b.hits) }}</td></tr>{% endfor %}
+    </tbody></table>
+    <div class="note">V05 命中 1,587 → 0 是渠道映射的结果：口径统一，不等于质量问题消失，
+      原始文件里的旧写法仍在。</div></div>
+</div>
+<div class="card">
+  <h2>被推翻的历史结论</h2>
+  <table>
+    <thead><tr><th>v1 结论</th><th>v2 复核结果</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>订单表可用 order_id 作主键</td><td>推翻：需 order_id + line_no；加入退款表后还需 refund_id 才能唯一标识一笔退款</td>
+        <td>18,000 单 / 25,997 行；250 组联合主键完全重复；9 个订单行有多笔退款</td></tr>
+      <tr><td>公司数据资产为 3 张表 31 个字段</td><td>推翻：4 张表 39 个字段</td><td>变更单新增 refunds 6 字段、customers 2 字段</td></tr>
+      <tr><td>「线上订单 store_id 为空属正常」（沟通记录）</td><td>部分推翻：176 行线上订单填了 S99，该值不在门店主数据内</td><td>F03 命中 176 行，全部落在线上渠道</td></tr>
+      <tr><td>v1 总分 96.82 可代表全公司数据质量</td><td>不可直接沿用：v2 全量为 93.34，差异来自口径扩展，须用可比口径 96.94 比较</td>
+        <td>可比口径重算表（26 条旧规则 × v2 数据）</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

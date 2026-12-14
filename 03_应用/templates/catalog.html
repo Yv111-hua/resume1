@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}资产目录{% endblock %}
+{% block h1 %}数据资产目录{% endblock %}
+{% block sub %}按「主题域 → 表 → 字段」三级组织；粒度、主键与外键均由数据验证得出，不靠字段名推测{% endblock %}
+{% block body %}
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="搜索表名或字段（如 channel、成本、渠道）">
+  <button type="submit">检索</button>
+  {% if q %}<a href="{{ url_for('catalog') }}" class="muted">清除</a>{% endif %}
+</form>
+{% for g in groups %}
+<div class="card">
+  <h2>{{ g.theme.name }} <small>{{ g.theme.desc }}</small></h2>
+  <table>
+    <thead><tr><th style="width:150px">表</th><th class="num">行数</th><th class="num">字段</th><th>粒度</th><th>主键 / 候选键</th></tr></thead>
+    <tbody>
+    {% for t in g.tables %}
+      <tr>
+        <td><a href="{{ url_for('table_detail', name=t.name) }}">{{ t.cn }}</a><br><span class="mono muted">{{ t.name }}</span></td>
+        <td class="num">{{ "{:,}".format(t.rows) }}</td>
+        <td class="num">{{ t.fields|length }}</td>
+        <td>{{ t.grain }}</td>
+        <td>{{ t.pk }}<br><span class="muted" style="font-size:12px">{{ t.keys }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endfor %}
+{% if not groups %}<div class="card muted">没有匹配的表或字段。</div>{% endif %}
+{% endblock %}

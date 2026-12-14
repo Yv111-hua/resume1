@@ -1,0 +1,1885 @@
+{
+ "meta": {
+  "student": "张三",
+  "sid": "20230001",
+  "title": "企业数据资产目录与质量巡检助手",
+  "baseline": "2026-12-01",
+  "seed": 20261015,
+  "dim_weight": {
+   "完整性": 25,
+   "一致性": 25,
+   "有效性": 20,
+   "唯一性": 15,
+   "参照完整性": 10,
+   "及时性": 5
+  },
+  "sev_weight": {
+   "高": 3,
+   "中": 2,
+   "低": 1
+  }
+ },
+ "v1": {
+  "total": 96.82,
+  "dim_scores": {
+   "完整性": 96.28,
+   "一致性": 94.28,
+   "有效性": 97.12,
+   "唯一性": 99.68,
+   "参照完整性": 98.28,
+   "及时性": 99.5
+  },
+  "table_scores": {
+   "orders": 97.71,
+   "customers": 90.71,
+   "products": 97.57
+  },
+  "dim_table": [
+   {
+    "table": "orders",
+    "dim": "完整性",
+    "score": 95.61,
+    "hits": 2347,
+    "checked": 51994,
+    "rules": 2
+   },
+   {
+    "table": "orders",
+    "dim": "一致性",
+    "score": 98.6,
+    "hits": 1455,
+    "checked": 100507,
+    "rules": 4
+   },
+   {
+    "table": "orders",
+    "dim": "有效性",
+    "score": 97.49,
+    "hits": 3568,
+    "checked": 129985,
+    "rules": 5
+   },
+   {
+    "table": "orders",
+    "dim": "唯一性",
+    "score": 99.04,
+    "hits": 250,
+    "checked": 25997,
+    "rules": 1
+   },
+   {
+    "table": "orders",
+    "dim": "参照完整性",
+    "score": 98.28,
+    "hits": 968,
+    "checked": 58818,
+    "rules": 3
+   },
+   {
+    "table": "orders",
+    "dim": "及时性",
+    "score": 99.5,
+    "hits": 195,
+    "checked": 51994,
+    "rules": 2
+   },
+   {
+    "table": "customers",
+    "dim": "完整性",
+    "score": 97.96,
+    "hits": 102,
+    "checked": 5000,
+    "rules": 2
+   },
+   {
+    "table": "customers",
+    "dim": "一致性",
+    "score": 72.68,
+    "hits": 683,
+    "checked": 2500,
+    "rules": 1
+   },
+   {
+    "table": "customers",
+    "dim": "有效性",
+    "score": 97.21,
+    "hits": 132,
+    "checked": 5000,
+    "rules": 2
+   },
+   {
+    "table": "customers",
+    "dim": "唯一性",
+    "score": 100.0,
+    "hits": 0,
+    "checked": 2500,
+    "rules": 1
+   },
+   {
+    "table": "customers",
+    "dim": "参照完整性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "customers",
+    "dim": "及时性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "products",
+    "dim": "完整性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "products",
+    "dim": "一致性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "products",
+    "dim": "有效性",
+    "score": 95.75,
+    "hits": 34,
+    "checked": 800,
+    "rules": 2
+   },
+   {
+    "table": "products",
+    "dim": "唯一性",
+    "score": 100.0,
+    "hits": 0,
+    "checked": 400,
+    "rules": 1
+   },
+   {
+    "table": "products",
+    "dim": "参照完整性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "products",
+    "dim": "及时性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   }
+  ],
+  "rules": [
+   {
+    "rule_id": "C01",
+    "rule_name": "订单客户编号缺失",
+    "dim": "完整性",
+    "table": "orders",
+    "field": "customer_id",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 1020,
+    "hit_rate": 3.9235,
+    "fix": "从 CRM 补导客户编号或标记为『散客』，并在交易系统增加必填校验",
+    "rule_score": 96.08
+   },
+   {
+    "rule_id": "C02",
+    "rule_name": "订单成本金额缺失",
+    "dim": "完整性",
+    "table": "orders",
+    "field": "cost_amount",
+    "sev": "中",
+    "checked": 25997,
+    "hits": 1327,
+    "hit_rate": 5.1044,
+    "fix": "由商品主表 cost_price×quantity 回填，并注明为推算值",
+    "rule_score": 94.9
+   },
+   {
+    "rule_id": "C03",
+    "rule_name": "客户联系方式双缺失",
+    "dim": "完整性",
+    "table": "customers",
+    "field": "phone/email",
+    "sev": "低",
+    "checked": 2500,
+    "hits": 41,
+    "hit_rate": 1.64,
+    "fix": "客服补采；无法补采的标记『不可触达』，不再纳入触达类统计",
+    "rule_score": 98.36
+   },
+   {
+    "rule_id": "C04",
+    "rule_name": "客户城市缺失",
+    "dim": "完整性",
+    "table": "customers",
+    "field": "city",
+    "sev": "低",
+    "checked": 2500,
+    "hits": 61,
+    "hit_rate": 2.44,
+    "fix": "按收货地址反推城市；仍缺的标『待确认』",
+    "rule_score": 97.56
+   },
+   {
+    "rule_id": "U01",
+    "rule_name": "订单行完全重复",
+    "dim": "唯一性",
+    "table": "orders",
+    "field": "order_id+line_no",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 250,
+    "hit_rate": 0.9616,
+    "fix": "按主键去重保留首行；在 ETL 增加幂等写入",
+    "rule_score": 99.04
+   },
+   {
+    "rule_id": "U02",
+    "rule_name": "商品主键唯一",
+    "dim": "唯一性",
+    "table": "products",
+    "field": "product_id",
+    "sev": "高",
+    "checked": 400,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "维持唯一约束",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "U03",
+    "rule_name": "客户主键唯一",
+    "dim": "唯一性",
+    "table": "customers",
+    "field": "customer_id",
+    "sev": "高",
+    "checked": 2500,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "维持唯一约束",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "V01",
+    "rule_name": "订单数量非正",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "quantity",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 522,
+    "hit_rate": 2.0079,
+    "fix": "负数为退货冲销，应改记退款表；0 数量行删除",
+    "rule_score": 97.99
+   },
+   {
+    "rule_id": "V02",
+    "rule_name": "折扣率越界",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "discount_rate",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 410,
+    "hit_rate": 1.5771,
+    "fix": "折扣率限定 [0,1]；>1 的记录回溯促销单核实",
+    "rule_score": 98.42
+   },
+   {
+    "rule_id": "V03",
+    "rule_name": "成交单价非正",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "unit_price",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 265,
+    "hit_rate": 1.0193,
+    "fix": "0 单价多为赠品/录错，需区分赠品标记与录入错误",
+    "rule_score": 98.98
+   },
+   {
+    "rule_id": "V04",
+    "rule_name": "实付金额为负",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "pay_amount",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 784,
+    "hit_rate": 3.0157,
+    "fix": "负数实付应走退款流程，不应留在订单表",
+    "rule_score": 96.98
+   },
+   {
+    "rule_id": "V05",
+    "rule_name": "渠道取值不规范",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "channel",
+    "sev": "中",
+    "checked": 25997,
+    "hits": 1587,
+    "hit_rate": 6.1046,
+    "fix": "按 channel_map 统一为 4 类，并对交易系统加枚举校验",
+    "rule_score": 93.9
+   },
+   {
+    "rule_id": "V06",
+    "rule_name": "品类取值不规范",
+    "dim": "有效性",
+    "table": "products",
+    "field": "category",
+    "sev": "中",
+    "checked": 400,
+    "hits": 34,
+    "hit_rate": 8.5,
+    "fix": "建立品类映射表并回写商品中心",
+    "rule_score": 91.5
+   },
+   {
+    "rule_id": "V07",
+    "rule_name": "手机号格式非法",
+    "dim": "有效性",
+    "table": "customers",
+    "field": "phone",
+    "sev": "中",
+    "checked": 2500,
+    "hits": 77,
+    "hit_rate": 3.08,
+    "fix": "限制 11 位手机号；10 位为漏位，需补采",
+    "rule_score": 96.92
+   },
+   {
+    "rule_id": "V08",
+    "rule_name": "邮箱格式非法",
+    "dim": "有效性",
+    "table": "customers",
+    "field": "email",
+    "sev": "低",
+    "checked": 2500,
+    "hits": 55,
+    "hit_rate": 2.2,
+    "fix": "正则校验后回写 CRM",
+    "rule_score": 97.8
+   },
+   {
+    "rule_id": "V09",
+    "rule_name": "商品状态枚举非法",
+    "dim": "有效性",
+    "table": "products",
+    "field": "status",
+    "sev": "中",
+    "checked": 400,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "枚举约束",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "S01",
+    "rule_name": "金额勾稽不平",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "pay_amount",
+    "sev": "高",
+    "checked": 24814,
+    "hits": 381,
+    "hit_rate": 1.5354,
+    "fix": "按 unit_price×quantity×(1-discount_rate) 重算实付；差异 >0.02 元须核实",
+    "rule_score": 98.46
+   },
+   {
+    "rule_id": "S02",
+    "rule_name": "成本勾稽不平",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "cost_amount",
+    "sev": "中",
+    "checked": 23699,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "按 products.cost_price×quantity 校验；空值先回填再校验",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "S03",
+    "rule_name": "下单日期晚于记录创建时间",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "order_date/created_at",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 282,
+    "hit_rate": 1.0847,
+    "fix": "交易系统写入时间应晚于下单时间；倒挂需校正为业务发生时间",
+    "rule_score": 98.92
+   },
+   {
+    "rule_id": "S04",
+    "rule_name": "下单日期格式不统一",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "order_date",
+    "sev": "中",
+    "checked": 25997,
+    "hits": 792,
+    "hit_rate": 3.0465,
+    "fix": "入库前统一转 ISO；文本日期是同比计算出错的根因",
+    "rule_score": 96.95
+   },
+   {
+    "rule_id": "S05",
+    "rule_name": "注册日期格式不统一",
+    "dim": "一致性",
+    "table": "customers",
+    "field": "register_date",
+    "sev": "中",
+    "checked": 2500,
+    "hits": 683,
+    "hit_rate": 27.32,
+    "fix": "统一转 ISO 并限定 YYYY-MM-DD",
+    "rule_score": 72.68
+   },
+   {
+    "rule_id": "F01",
+    "rule_name": "订单客户编号无对应客户",
+    "dim": "参照完整性",
+    "table": "orders",
+    "field": "customer_id",
+    "sev": "高",
+    "checked": 24977,
+    "hits": 277,
+    "hit_rate": 1.109,
+    "fix": "历史遗留客户需补录主数据或标注『已注销』",
+    "rule_score": 98.89
+   },
+   {
+    "rule_id": "F02",
+    "rule_name": "订单商品编号无对应商品",
+    "dim": "参照完整性",
+    "table": "orders",
+    "field": "product_id",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 515,
+    "hit_rate": 1.981,
+    "fix": "P9999 为占位商品，须回填真实商品编号或建『其他』标准商品",
+    "rule_score": 98.02
+   },
+   {
+    "rule_id": "F03",
+    "rule_name": "门店编号不在门店主数据",
+    "dim": "参照完整性",
+    "table": "orders",
+    "field": "store_id",
+    "sev": "中",
+    "checked": 7844,
+    "hits": 176,
+    "hit_rate": 2.2438,
+    "fix": "S99 疑为线上占位值；应与门店主数据对齐或置空",
+    "rule_score": 97.76
+   },
+   {
+    "rule_id": "T01",
+    "rule_name": "下单日期晚于基准日",
+    "dim": "及时性",
+    "table": "orders",
+    "field": "order_date",
+    "sev": "中",
+    "checked": 25997,
+    "hits": 195,
+    "hit_rate": 0.7501,
+    "fix": "确认为测试单/预售单则剔除，否则修正系统时间",
+    "rule_score": 99.25
+   },
+   {
+    "rule_id": "T02",
+    "rule_name": "记录创建滞后超过 3 天",
+    "dim": "及时性",
+    "table": "orders",
+    "field": "created_at",
+    "sev": "低",
+    "checked": 25997,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "交易系统应实时落库；滞后说明存在批量补录",
+    "rule_score": 100.0
+   }
+  ],
+  "issues_count": 9734,
+  "issues_by_table": {
+   "customers": 917,
+   "orders": 8783,
+   "products": 34
+  },
+  "issues_by_dim": {
+   "一致性": 2138,
+   "参照完整性": 968,
+   "及时性": 195,
+   "唯一性": 250,
+   "完整性": 2449,
+   "有效性": 3734
+  },
+  "issues_by_type": {
+   "下单日期晚于基准日": 195,
+   "下单日期晚于记录创建时间": 282,
+   "下单日期格式不统一": 792,
+   "品类取值不规范": 34,
+   "实付金额为负": 784,
+   "客户城市缺失": 61,
+   "客户联系方式双缺失": 41,
+   "成交单价非正": 265,
+   "手机号格式非法": 77,
+   "折扣率越界": 410,
+   "注册日期格式不统一": 683,
+   "渠道取值不规范": 1587,
+   "订单商品编号无对应商品": 515,
+   "订单客户编号无对应客户": 277,
+   "订单客户编号缺失": 1020,
+   "订单成本金额缺失": 1327,
+   "订单数量非正": 522,
+   "订单行完全重复": 250,
+   "邮箱格式非法": 55,
+   "金额勾稽不平": 381,
+   "门店编号不在门店主数据": 176
+  },
+  "issues_by_sev": {
+   "中": 4871,
+   "低": 157,
+   "高": 4706
+  },
+  "sensitivity": [
+   {
+    "dim": "完整性",
+    "delta": -10,
+    "weight_new": 15,
+    "total": 96.89,
+    "change": 0.07
+   },
+   {
+    "dim": "完整性",
+    "delta": 10,
+    "weight_new": 35,
+    "total": 96.75,
+    "change": -0.07
+   },
+   {
+    "dim": "一致性",
+    "delta": -10,
+    "weight_new": 15,
+    "total": 97.16,
+    "change": 0.34
+   },
+   {
+    "dim": "一致性",
+    "delta": 10,
+    "weight_new": 35,
+    "total": 96.48,
+    "change": -0.34
+   },
+   {
+    "dim": "有效性",
+    "delta": -10,
+    "weight_new": 10,
+    "total": 96.78,
+    "change": -0.04
+   },
+   {
+    "dim": "有效性",
+    "delta": 10,
+    "weight_new": 30,
+    "total": 96.86,
+    "change": 0.04
+   },
+   {
+    "dim": "唯一性",
+    "delta": -10,
+    "weight_new": 5,
+    "total": 96.48,
+    "change": -0.34
+   },
+   {
+    "dim": "唯一性",
+    "delta": 10,
+    "weight_new": 25,
+    "total": 97.16,
+    "change": 0.34
+   },
+   {
+    "dim": "参照完整性",
+    "delta": -10,
+    "weight_new": 1,
+    "total": 96.67,
+    "change": -0.15
+   },
+   {
+    "dim": "参照完整性",
+    "delta": 10,
+    "weight_new": 20,
+    "total": 96.98,
+    "change": 0.16
+   },
+   {
+    "dim": "及时性",
+    "delta": -10,
+    "weight_new": 1,
+    "total": 96.71,
+    "change": -0.11
+   },
+   {
+    "dim": "及时性",
+    "delta": 10,
+    "weight_new": 15,
+    "total": 97.1,
+    "change": 0.28
+   }
+  ],
+  "sens_base": 96.82,
+  "tables": {
+   "orders": {
+    "rows": 25997,
+    "cols": 14
+   },
+   "customers": {
+    "rows": 2500,
+    "cols": 9
+   },
+   "products": {
+    "rows": 400,
+    "cols": 8
+   }
+  }
+ },
+ "v2": {
+  "total": 93.34,
+  "dim_scores": {
+   "完整性": 89.12,
+   "一致性": 87.68,
+   "有效性": 97.74,
+   "唯一性": 99.68,
+   "参照完整性": 96.7,
+   "及时性": 99.5
+  },
+  "table_scores": {
+   "orders": 97.52,
+   "customers": 86.1,
+   "products": 97.57,
+   "refunds": 85.94
+  },
+  "dim_table": [
+   {
+    "table": "orders",
+    "dim": "完整性",
+    "score": 95.61,
+    "hits": 2347,
+    "checked": 51994,
+    "rules": 2
+   },
+   {
+    "table": "orders",
+    "dim": "一致性",
+    "score": 97.14,
+    "hits": 3472,
+    "checked": 126504,
+    "rules": 5
+   },
+   {
+    "table": "orders",
+    "dim": "有效性",
+    "score": 98.36,
+    "hits": 1981,
+    "checked": 129985,
+    "rules": 5
+   },
+   {
+    "table": "orders",
+    "dim": "唯一性",
+    "score": 99.04,
+    "hits": 250,
+    "checked": 25997,
+    "rules": 1
+   },
+   {
+    "table": "orders",
+    "dim": "参照完整性",
+    "score": 98.28,
+    "hits": 968,
+    "checked": 58818,
+    "rules": 3
+   },
+   {
+    "table": "orders",
+    "dim": "及时性",
+    "score": 99.5,
+    "hits": 195,
+    "checked": 51994,
+    "rules": 2
+   },
+   {
+    "table": "customers",
+    "dim": "完整性",
+    "score": 81.02,
+    "hits": 1000,
+    "checked": 7500,
+    "rules": 3
+   },
+   {
+    "table": "customers",
+    "dim": "一致性",
+    "score": 72.68,
+    "hits": 683,
+    "checked": 2500,
+    "rules": 1
+   },
+   {
+    "table": "customers",
+    "dim": "有效性",
+    "score": 98.81,
+    "hits": 132,
+    "checked": 10000,
+    "rules": 4
+   },
+   {
+    "table": "customers",
+    "dim": "唯一性",
+    "score": 100.0,
+    "hits": 0,
+    "checked": 2500,
+    "rules": 1
+   },
+   {
+    "table": "customers",
+    "dim": "参照完整性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "customers",
+    "dim": "及时性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "products",
+    "dim": "完整性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "products",
+    "dim": "一致性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "products",
+    "dim": "有效性",
+    "score": 95.75,
+    "hits": 34,
+    "checked": 800,
+    "rules": 2
+   },
+   {
+    "table": "products",
+    "dim": "唯一性",
+    "score": 100.0,
+    "hits": 0,
+    "checked": 400,
+    "rules": 1
+   },
+   {
+    "table": "products",
+    "dim": "参照完整性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "products",
+    "dim": "及时性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "refunds",
+    "dim": "完整性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "refunds",
+    "dim": "一致性",
+    "score": 76.06,
+    "hits": 185,
+    "checked": 600,
+    "rules": 3
+   },
+   {
+    "table": "refunds",
+    "dim": "有效性",
+    "score": 95.0,
+    "hits": 10,
+    "checked": 200,
+    "rules": 1
+   },
+   {
+    "table": "refunds",
+    "dim": "唯一性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   },
+   {
+    "table": "refunds",
+    "dim": "参照完整性",
+    "score": 92.5,
+    "hits": 15,
+    "checked": 200,
+    "rules": 1
+   },
+   {
+    "table": "refunds",
+    "dim": "及时性",
+    "score": null,
+    "hits": 0,
+    "checked": 0,
+    "rules": 0
+   }
+  ],
+  "rules": [
+   {
+    "rule_id": "C01",
+    "rule_name": "订单客户编号缺失",
+    "dim": "完整性",
+    "table": "orders",
+    "field": "customer_id",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 1020,
+    "hit_rate": 3.9235,
+    "fix": "从 CRM 补导客户编号或标记为『散客』，并在交易系统增加必填校验",
+    "rule_score": 96.08
+   },
+   {
+    "rule_id": "C02",
+    "rule_name": "订单成本金额缺失",
+    "dim": "完整性",
+    "table": "orders",
+    "field": "cost_amount",
+    "sev": "中",
+    "checked": 25997,
+    "hits": 1327,
+    "hit_rate": 5.1044,
+    "fix": "由商品主表 cost_price×quantity 回填，并注明为推算值",
+    "rule_score": 94.9
+   },
+   {
+    "rule_id": "C03",
+    "rule_name": "客户联系方式双缺失",
+    "dim": "完整性",
+    "table": "customers",
+    "field": "phone/email",
+    "sev": "低",
+    "checked": 2500,
+    "hits": 41,
+    "hit_rate": 1.64,
+    "fix": "客服补采；无法补采的标记『不可触达』，不再纳入触达类统计",
+    "rule_score": 98.36
+   },
+   {
+    "rule_id": "C04",
+    "rule_name": "客户城市缺失",
+    "dim": "完整性",
+    "table": "customers",
+    "field": "city",
+    "sev": "低",
+    "checked": 2500,
+    "hits": 61,
+    "hit_rate": 2.44,
+    "fix": "按收货地址反推城市；仍缺的标『待确认』",
+    "rule_score": 97.56
+   },
+   {
+    "rule_id": "C05",
+    "rule_name": "客户偏好渠道缺失",
+    "dim": "完整性",
+    "table": "customers",
+    "field": "prefer_channel",
+    "sev": "中",
+    "checked": 2500,
+    "hits": 898,
+    "hit_rate": 35.92,
+    "fix": "以该客户近 12 个月订单渠道众数回填，并标注推算",
+    "rule_score": 64.08
+   },
+   {
+    "rule_id": "U01",
+    "rule_name": "订单行完全重复",
+    "dim": "唯一性",
+    "table": "orders",
+    "field": "order_id+line_no",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 250,
+    "hit_rate": 0.9616,
+    "fix": "按主键去重保留首行；在 ETL 增加幂等写入",
+    "rule_score": 99.04
+   },
+   {
+    "rule_id": "U02",
+    "rule_name": "商品主键唯一",
+    "dim": "唯一性",
+    "table": "products",
+    "field": "product_id",
+    "sev": "高",
+    "checked": 400,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "维持唯一约束",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "U03",
+    "rule_name": "客户主键唯一",
+    "dim": "唯一性",
+    "table": "customers",
+    "field": "customer_id",
+    "sev": "高",
+    "checked": 2500,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "维持唯一约束",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "V01",
+    "rule_name": "订单数量非正",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "quantity",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 522,
+    "hit_rate": 2.0079,
+    "fix": "负数为退货冲销，应改记退款表；0 数量行删除",
+    "rule_score": 97.99
+   },
+   {
+    "rule_id": "V02",
+    "rule_name": "折扣率越界",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "discount_rate",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 410,
+    "hit_rate": 1.5771,
+    "fix": "折扣率限定 [0,1]；>1 的记录回溯促销单核实",
+    "rule_score": 98.42
+   },
+   {
+    "rule_id": "V03",
+    "rule_name": "成交单价非正",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "unit_price",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 265,
+    "hit_rate": 1.0193,
+    "fix": "0 单价多为赠品/录错，需区分赠品标记与录入错误",
+    "rule_score": 98.98
+   },
+   {
+    "rule_id": "V04",
+    "rule_name": "实付金额为负",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "pay_amount",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 784,
+    "hit_rate": 3.0157,
+    "fix": "负数实付应走退款流程，不应留在订单表",
+    "rule_score": 96.98
+   },
+   {
+    "rule_id": "V05",
+    "rule_name": "渠道取值不规范",
+    "dim": "有效性",
+    "table": "orders",
+    "field": "channel",
+    "sev": "中",
+    "checked": 25997,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "按 channel_map 统一为 4 类，并对交易系统加枚举校验",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "V06",
+    "rule_name": "品类取值不规范",
+    "dim": "有效性",
+    "table": "products",
+    "field": "category",
+    "sev": "中",
+    "checked": 400,
+    "hits": 34,
+    "hit_rate": 8.5,
+    "fix": "建立品类映射表并回写商品中心",
+    "rule_score": 91.5
+   },
+   {
+    "rule_id": "V07",
+    "rule_name": "手机号格式非法",
+    "dim": "有效性",
+    "table": "customers",
+    "field": "phone",
+    "sev": "中",
+    "checked": 2500,
+    "hits": 77,
+    "hit_rate": 3.08,
+    "fix": "限制 11 位手机号；10 位为漏位，需补采",
+    "rule_score": 96.92
+   },
+   {
+    "rule_id": "V08",
+    "rule_name": "邮箱格式非法",
+    "dim": "有效性",
+    "table": "customers",
+    "field": "email",
+    "sev": "低",
+    "checked": 2500,
+    "hits": 55,
+    "hit_rate": 2.2,
+    "fix": "正则校验后回写 CRM",
+    "rule_score": 97.8
+   },
+   {
+    "rule_id": "V09",
+    "rule_name": "商品状态枚举非法",
+    "dim": "有效性",
+    "table": "products",
+    "field": "status",
+    "sev": "中",
+    "checked": 400,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "枚举约束",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "V10",
+    "rule_name": "偏好渠道枚举非法",
+    "dim": "有效性",
+    "table": "customers",
+    "field": "prefer_channel",
+    "sev": "中",
+    "checked": 2500,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "限定为映射后的 4 类渠道",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "V11",
+    "rule_name": "黑名单标记枚举非法",
+    "dim": "有效性",
+    "table": "customers",
+    "field": "is_blacklist",
+    "sev": "中",
+    "checked": 2500,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "限定 是/否 两值，空值按『否』并标注",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "V12",
+    "rule_name": "退款金额非正",
+    "dim": "有效性",
+    "table": "refunds",
+    "field": "refund_amount",
+    "sev": "高",
+    "checked": 200,
+    "hits": 10,
+    "hit_rate": 5.0,
+    "fix": "退款金额须 >0；负数退款为账务冲销，应走调整单",
+    "rule_score": 95.0
+   },
+   {
+    "rule_id": "S01",
+    "rule_name": "金额勾稽不平",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "pay_amount",
+    "sev": "高",
+    "checked": 24814,
+    "hits": 381,
+    "hit_rate": 1.5354,
+    "fix": "按 unit_price×quantity×(1-discount_rate) 重算实付；差异 >0.02 元须核实",
+    "rule_score": 98.46
+   },
+   {
+    "rule_id": "S02",
+    "rule_name": "成本勾稽不平",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "cost_amount",
+    "sev": "中",
+    "checked": 23699,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "按 products.cost_price×quantity 校验；空值先回填再校验",
+    "rule_score": 100.0
+   },
+   {
+    "rule_id": "S03",
+    "rule_name": "下单日期晚于记录创建时间",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "order_date/created_at",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 282,
+    "hit_rate": 1.0847,
+    "fix": "交易系统写入时间应晚于下单时间；倒挂需校正为业务发生时间",
+    "rule_score": 98.92
+   },
+   {
+    "rule_id": "S04",
+    "rule_name": "下单日期格式不统一",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "order_date",
+    "sev": "中",
+    "checked": 25997,
+    "hits": 792,
+    "hit_rate": 3.0465,
+    "fix": "入库前统一转 ISO；文本日期是同比计算出错的根因",
+    "rule_score": 96.95
+   },
+   {
+    "rule_id": "S05",
+    "rule_name": "注册日期格式不统一",
+    "dim": "一致性",
+    "table": "customers",
+    "field": "register_date",
+    "sev": "中",
+    "checked": 2500,
+    "hits": 683,
+    "hit_rate": 27.32,
+    "fix": "统一转 ISO 并限定 YYYY-MM-DD",
+    "rule_score": 72.68
+   },
+   {
+    "rule_id": "S06",
+    "rule_name": "退款记录与订单状态矛盾",
+    "dim": "一致性",
+    "table": "refunds",
+    "field": "order_status",
+    "sev": "中",
+    "checked": 200,
+    "hits": 172,
+    "hit_rate": 86.0,
+    "fix": "有退款记录即应回写订单状态为『已退款』，或对部分退款新增状态",
+    "rule_score": 14.0
+   },
+   {
+    "rule_id": "S07",
+    "rule_name": "退款日期早于下单日期",
+    "dim": "一致性",
+    "table": "refunds",
+    "field": "refund_date",
+    "sev": "高",
+    "checked": 200,
+    "hits": 1,
+    "hit_rate": 0.5,
+    "fix": "退款日期不得早于原订单下单日期",
+    "rule_score": 99.5
+   },
+   {
+    "rule_id": "S09",
+    "rule_name": "已退款订单无退款流水",
+    "dim": "一致性",
+    "table": "orders",
+    "field": "order_status",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 2017,
+    "hit_rate": 7.7586,
+    "fix": "退款流水与订单状态双向勾稽：状态为已退款必须有对应退款单",
+    "rule_score": 92.24
+   },
+   {
+    "rule_id": "S08",
+    "rule_name": "退款金额超过订单行实付",
+    "dim": "一致性",
+    "table": "refunds",
+    "field": "refund_amount",
+    "sev": "高",
+    "checked": 200,
+    "hits": 12,
+    "hit_rate": 6.0,
+    "fix": "退款额不得超过对应订单行实付；多笔退款须按行汇总后校验",
+    "rule_score": 94.0
+   },
+   {
+    "rule_id": "F01",
+    "rule_name": "订单客户编号无对应客户",
+    "dim": "参照完整性",
+    "table": "orders",
+    "field": "customer_id",
+    "sev": "高",
+    "checked": 24977,
+    "hits": 277,
+    "hit_rate": 1.109,
+    "fix": "历史遗留客户需补录主数据或标注『已注销』",
+    "rule_score": 98.89
+   },
+   {
+    "rule_id": "F02",
+    "rule_name": "订单商品编号无对应商品",
+    "dim": "参照完整性",
+    "table": "orders",
+    "field": "product_id",
+    "sev": "高",
+    "checked": 25997,
+    "hits": 515,
+    "hit_rate": 1.981,
+    "fix": "P9999 为占位商品，须回填真实商品编号或建『其他』标准商品",
+    "rule_score": 98.02
+   },
+   {
+    "rule_id": "F03",
+    "rule_name": "门店编号不在门店主数据",
+    "dim": "参照完整性",
+    "table": "orders",
+    "field": "store_id",
+    "sev": "中",
+    "checked": 7844,
+    "hits": 176,
+    "hit_rate": 2.2438,
+    "fix": "S99 疑为线上占位值；应与门店主数据对齐或置空",
+    "rule_score": 97.76
+   },
+   {
+    "rule_id": "F04",
+    "rule_name": "退款记录无对应订单行",
+    "dim": "参照完整性",
+    "table": "refunds",
+    "field": "order_id+line_no",
+    "sev": "高",
+    "checked": 200,
+    "hits": 15,
+    "hit_rate": 7.5,
+    "fix": "孤儿退款需人工回溯原始交易流水，暂单列『待核销』",
+    "rule_score": 92.5
+   },
+   {
+    "rule_id": "T01",
+    "rule_name": "下单日期晚于基准日",
+    "dim": "及时性",
+    "table": "orders",
+    "field": "order_date",
+    "sev": "中",
+    "checked": 25997,
+    "hits": 195,
+    "hit_rate": 0.7501,
+    "fix": "确认为测试单/预售单则剔除，否则修正系统时间",
+    "rule_score": 99.25
+   },
+   {
+    "rule_id": "T02",
+    "rule_name": "记录创建滞后超过 3 天",
+    "dim": "及时性",
+    "table": "orders",
+    "field": "created_at",
+    "sev": "低",
+    "checked": 25997,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "fix": "交易系统应实时落库；滞后说明存在批量补录",
+    "rule_score": 100.0
+   }
+  ],
+  "issues_count": 11272,
+  "issues_by_table": {
+   "customers": 1815,
+   "orders": 9213,
+   "products": 34,
+   "refunds": 210
+  },
+  "issues_by_dim": {
+   "一致性": 4340,
+   "参照完整性": 983,
+   "及时性": 195,
+   "唯一性": 250,
+   "完整性": 3347,
+   "有效性": 2157
+  },
+  "issues_by_type": {
+   "下单日期晚于基准日": 195,
+   "下单日期晚于记录创建时间": 282,
+   "下单日期格式不统一": 792,
+   "品类取值不规范": 34,
+   "实付金额为负": 784,
+   "客户偏好渠道缺失": 898,
+   "客户城市缺失": 61,
+   "客户联系方式双缺失": 41,
+   "已退款订单无退款流水": 2017,
+   "成交单价非正": 265,
+   "手机号格式非法": 77,
+   "折扣率越界": 410,
+   "注册日期格式不统一": 683,
+   "订单商品编号无对应商品": 515,
+   "订单客户编号无对应客户": 277,
+   "订单客户编号缺失": 1020,
+   "订单成本金额缺失": 1327,
+   "订单数量非正": 522,
+   "订单行完全重复": 250,
+   "退款日期早于下单日期": 1,
+   "退款记录与订单状态矛盾": 172,
+   "退款记录无对应订单行": 15,
+   "退款金额超过订单行实付": 12,
+   "退款金额非正": 10,
+   "邮箱格式非法": 55,
+   "金额勾稽不平": 381,
+   "门店编号不在门店主数据": 176
+  },
+  "issues_by_sev": {
+   "中": 4354,
+   "低": 157,
+   "高": 6761
+  },
+  "sensitivity": [
+   {
+    "dim": "完整性",
+    "delta": -10,
+    "weight_new": 15,
+    "total": 93.91,
+    "change": 0.56
+   },
+   {
+    "dim": "完整性",
+    "delta": 10,
+    "weight_new": 35,
+    "total": 92.78,
+    "change": -0.56
+   },
+   {
+    "dim": "一致性",
+    "delta": -10,
+    "weight_new": 15,
+    "total": 94.1,
+    "change": 0.76
+   },
+   {
+    "dim": "一致性",
+    "delta": 10,
+    "weight_new": 35,
+    "total": 92.59,
+    "change": -0.76
+   },
+   {
+    "dim": "有效性",
+    "delta": -10,
+    "weight_new": 10,
+    "total": 92.8,
+    "change": -0.55
+   },
+   {
+    "dim": "有效性",
+    "delta": 10,
+    "weight_new": 30,
+    "total": 93.89,
+    "change": 0.55
+   },
+   {
+    "dim": "唯一性",
+    "delta": -10,
+    "weight_new": 5,
+    "total": 92.6,
+    "change": -0.75
+   },
+   {
+    "dim": "唯一性",
+    "delta": 10,
+    "weight_new": 25,
+    "total": 94.09,
+    "change": 0.75
+   },
+   {
+    "dim": "参照完整性",
+    "delta": -10,
+    "weight_new": 1,
+    "total": 93.01,
+    "change": -0.34
+   },
+   {
+    "dim": "参照完整性",
+    "delta": 10,
+    "weight_new": 20,
+    "total": 93.72,
+    "change": 0.37
+   },
+   {
+    "dim": "及时性",
+    "delta": -10,
+    "weight_new": 1,
+    "total": 93.09,
+    "change": -0.26
+   },
+   {
+    "dim": "及时性",
+    "delta": 10,
+    "weight_new": 15,
+    "total": 93.99,
+    "change": 0.65
+   }
+  ],
+  "sens_base": 93.34,
+  "tables": {
+   "orders": {
+    "rows": 25997,
+    "cols": 14
+   },
+   "customers": {
+    "rows": 2500,
+    "cols": 11
+   },
+   "products": {
+    "rows": 400,
+    "cols": 8
+   },
+   "refunds": {
+    "rows": 200,
+    "cols": 6
+   }
+  }
+ },
+ "comparable": {
+  "dim_scores": {
+   "完整性": 96.28,
+   "一致性": 94.28,
+   "有效性": 97.7,
+   "唯一性": 99.68,
+   "参照完整性": 98.28,
+   "及时性": 99.5
+  },
+  "total": 96.94,
+  "rules": 26
+ },
+ "risk": {
+  "dup_rows": 250,
+  "dup_pay": 886540.03,
+  "gap_rows": 381,
+  "gap_abs": 139077.43,
+  "gap_net": -6371.87,
+  "cost_missing_rows": 1327,
+  "cost_missing_amount": 3182887.38,
+  "neg_pay_rows": 784,
+  "neg_pay_amount": -1701665.5,
+  "future_rows": 195,
+  "future_pay": 656723.16,
+  "p9999_rows": 515,
+  "p9999_pay": 120350.36,
+  "orphan_cust_rows": 277,
+  "orphan_cust_pay": 906634.9,
+  "dirty_channel_rows": 1587,
+  "dirty_channel_pay": 5505629.07,
+  "channel_dist_raw": {
+   "线上": 10351,
+   "线下": 7404,
+   "小程序": 5427,
+   "电商": 1228,
+   "线上商城": 809,
+   "小程序 ": 514,
+   "OFFLINE": 264
+  },
+  "channel_pay_raw": {
+   "OFFLINE": 893590.54,
+   "小程序": 18843044.87,
+   "小程序 ": 1871568.89,
+   "电商": 4123550.28,
+   "线上": 35402299.32,
+   "线上商城": 2740469.64,
+   "线下": 25167650.91
+  },
+  "completed_pay": 72983120.9,
+  "all_pay": 89042174.45,
+  "over_refund_rows": 10,
+  "over_refund_amount": 5796.53,
+  "orphan_refund_rows": 15,
+  "orphan_refund_amount": 8668.85,
+  "status_conflict_rows": 172,
+  "status_conflict_amount": 404271.78,
+  "refunded_no_flow_rows": 2017,
+  "refunded_no_flow_pay": 6966792.55,
+  "refund_rows": 200,
+  "refund_amount_sum": 437408.75,
+  "refunded_order_rows": 2030,
+  "channel_dist_v1": {
+   "线上": 10351,
+   "线下": 7404,
+   "小程序": 5427,
+   "电商": 1228,
+   "线上商城": 809,
+   "小程序 ": 514,
+   "OFFLINE": 264
+  },
+  "channel_dist_v2": {
+   "线上": 11160,
+   "线下": 7668,
+   "小程序": 5941,
+   "电商": 1228
+  }
+ },
+ "diff": [
+  {
+   "项目": "资产规模",
+   "v1": "3 张表 / 31 字段",
+   "v2": "4 张表 / 39 字段",
+   "说明": "新增 refunds 6 字段、customers 新增 is_blacklist 与 prefer_channel"
+  },
+  {
+   "项目": "规则数量",
+   "v1": "26 条",
+   "v2": "35 条",
+   "说明": "新增 C05/V10/V11/S06/S07/S08/S09/F04 共 8 条，其中针对退款表 4 条、客户新字段 3 条"
+  },
+  {
+   "项目": "质量问题条目",
+   "v1": "9734 条",
+   "v2": "11272 条",
+   "说明": "新增退款表 210 条、客户新字段 898 条、双向勾稽 2,017 条"
+  },
+  {
+   "项目": "总分（全量口径）",
+   "v1": "96.82",
+   "v2": "93.34",
+   "说明": "口径不同，不可直接比较：v2 计入了新表、新字段与新规则"
+  },
+  {
+   "项目": "总分（可比口径）",
+   "v1": "96.82",
+   "v2": "96.94",
+   "说明": "只用 v1 的 26 条规则在 v2 数据上重算：渠道映射后 V05 命中 1,587→0，分数上升"
+  },
+  {
+   "项目": "渠道取值",
+   "v1": "7 类（线上、线下、小程序、电商、线上商城、小程序 、OFFLINE）",
+   "v2": "4 类（线上、线下、小程序、电商）",
+   "说明": "映射前线上 10351 行，映射后 11160 行；OFFLINE 264 行并入线下、线上商城 809 行并入线上、『小程序 』514 行去空格"
+  },
+  {
+   "项目": "渠道规则 V05 命中",
+   "v1": "1587 行",
+   "v2": "0 行",
+   "说明": "命中数归零是口径统一（映射）的结果，不是数据质量变好；存量旧值仍存在于原始文件"
+  }
+ ],
+ "reconcile": {
+  "final": [
+   {
+    "问题类别": "空值",
+    "人工标记数": 1,
+    "机器命中数": 1,
+    "命中": 1,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "重复",
+    "人工标记数": 0,
+    "机器命中数": 0,
+    "命中": 0,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "孤儿外键",
+    "人工标记数": 4,
+    "机器命中数": 4,
+    "命中": 4,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "格式不一致",
+    "人工标记数": 5,
+    "机器命中数": 5,
+    "命中": 5,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "金额异常",
+    "人工标记数": 1,
+    "机器命中数": 1,
+    "命中": 1,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "时间倒挂",
+    "人工标记数": 1,
+    "机器命中数": 1,
+    "命中": 1,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "合计",
+    "人工标记数": 12,
+    "机器命中数": 12,
+    "命中": 12,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 240,
+    "一致率%": 100.0
+   }
+  ],
+  "initial": [
+   {
+    "问题类别": "空值",
+    "人工标记数": 1,
+    "机器命中数": 1,
+    "命中": 1,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "重复",
+    "人工标记数": 2,
+    "机器命中数": 0,
+    "命中": 0,
+    "漏报": 2,
+    "误报": 0,
+    "检出率%": 0.0,
+    "一致格数": 38,
+    "一致率%": 95.0
+   },
+   {
+    "问题类别": "孤儿外键",
+    "人工标记数": 4,
+    "机器命中数": 4,
+    "命中": 4,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "格式不一致",
+    "人工标记数": 4,
+    "机器命中数": 5,
+    "命中": 4,
+    "漏报": 0,
+    "误报": 1,
+    "检出率%": 100.0,
+    "一致格数": 39,
+    "一致率%": 97.5
+   },
+   {
+    "问题类别": "金额异常",
+    "人工标记数": 1,
+    "机器命中数": 1,
+    "命中": 1,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "时间倒挂",
+    "人工标记数": 1,
+    "机器命中数": 1,
+    "命中": 1,
+    "漏报": 0,
+    "误报": 0,
+    "检出率%": 100.0,
+    "一致格数": 40,
+    "一致率%": 100.0
+   },
+   {
+    "问题类别": "合计",
+    "人工标记数": 13,
+    "机器命中数": 12,
+    "命中": 11,
+    "漏报": 2,
+    "误报": 1,
+    "检出率%": 84.62,
+    "一致格数": 237,
+    "一致率%": 98.75
+   }
+  ],
+  "n_hand": 40,
+  "hand_issue_rows": 11
+ },
+ "lineage": [
+  {
+   "src": "customers",
+   "dst": "orders",
+   "keys": "customer_id = customer_id",
+   "card": "1:N",
+   "note": "订单侧外键，实测 277 行无对应客户",
+   "status": "已校验"
+  },
+  {
+   "src": "products",
+   "dst": "orders",
+   "keys": "product_id = product_id",
+   "card": "1:N",
+   "note": "订单侧外键，实测 515 行为 P9999 孤儿",
+   "status": "已校验"
+  },
+  {
+   "src": "orders",
+   "dst": "refunds",
+   "keys": "order_id + line_no",
+   "card": "1:N",
+   "note": "v2 新增；必须两字段联合关联，实测 15 笔孤儿、9 组多笔退款",
+   "status": "已校验"
+  },
+  {
+   "src": "store_master",
+   "dst": "orders",
+   "keys": "store_id = store_id",
+   "card": "1:N",
+   "note": "门店主数据未提供，S01–S06 由数据反推，S99 无法归属",
+   "status": "待确认"
+  },
+  {
+   "src": "products.cost_price",
+   "dst": "orders.cost_amount",
+   "keys": "cost_price × quantity",
+   "card": "派生",
+   "note": "成本勾稽关系，实测差异 0 行，可作回填依据",
+   "status": "已校验"
+  }
+ ],
+ "themes": [
+  {
+   "key": "trade",
+   "name": "交易域",
+   "desc": "订单明细与退款，按订单行记录，是企业最细的销售事实"
+  },
+  {
+   "key": "customer",
+   "name": "客户域",
+   "desc": "CRM 导出的客户主数据，一行一个客户"
+  },
+  {
+   "key": "product",
+   "name": "商品域",
+   "desc": "商品中心导出的 SKU 主数据，一行一个 SKU"
+  }
+ ],
+ "tables_meta": [
+  {
+   "name": "orders",
+   "cn": "订单明细表",
+   "theme": "trade",
+   "system": "交易系统",
+   "rows": 25997,
+   "cols": 14,
+   "grain": "一行 = 一个订单行（一个订单可拆 1–4 行）",
+   "pk": "order_id + line_no（联合主键）",
+   "keys": "order_id 非唯一：18,000 个订单对应 25,997 行，最大 4 行/单",
+   "links": "customer_id → customers.customer_id（N:1，实测孤儿 277 行）；product_id → products.product_id（N:1，实测孤儿 515 行）；store_id → 门店主数据（未提供，待确认）",
+   "evidence": "CSV 第 12053/24372 行为 O202500034 行1 的完全重复对；O202615292 行1 的 219.10×3×(1-0.16)=552.13 与实付一致，证明 unit_price 为成交单价而非标价"
+  },
+  {
+   "name": "customers",
+   "cn": "客户主数据表",
+   "theme": "customer",
+   "system": "CRM",
+   "rows": 2500,
+   "cols": 9,
+   "grain": "一行 = 一个客户",
+   "pk": "customer_id（唯一，实测 0 重复）",
+   "keys": "customer_id 唯一；phone 缺失 114、email 缺失 716、city 缺失 61",
+   "links": "被 orders.customer_id 引用（1:N）",
+   "evidence": "C00001 的 register_date=2023-05-06、birthday=1999-01-17，但 C00002 为 2025.12.13 / 29/06/1965，同一列 5 种格式，证明 CRM 未做格式约束"
+  },
+  {
+   "name": "products",
+   "cn": "商品主数据表",
+   "theme": "product",
+   "system": "商品中心",
+   "rows": 400,
+   "cols": 8,
+   "grain": "一行 = 一个 SKU",
+   "pk": "product_id（唯一，实测 0 重复）",
+   "keys": "category 实际 23 种写法（含尾随空格与英文），标准品类 8 个",
+   "links": "被 orders.product_id 引用（1:N）；cost_price 用于订单成本勾稽",
+   "evidence": "P0001 单价 1759.5 / 成本 769.1，毛利 56.3%；P9999 在订单表出现 515 行但不在本表 → 占位商品"
+  },
+  {
+   "name": "refunds",
+   "cn": "退款流水表（v2 新增）",
+   "theme": "trade",
+   "system": "交易系统",
+   "rows": 200,
+   "cols": 6,
+   "grain": "一行 = 一笔退款流水",
+   "pk": "refund_id（唯一，实测 0 重复）",
+   "keys": "同一 (order_id,line_no) 可有多笔退款：实测 9 组多笔；15 笔无法关联订单行",
+   "links": "(order_id,line_no) → orders（N:1，需两字段联合关联）",
+   "evidence": "RF00001 退款 1240.61 元，原订单行实付须回查 orders；RF00186 的 O202695283 在订单表不存在 → 孤儿退款"
+  }
+ ]
+}

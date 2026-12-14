@@ -1,0 +1,27 @@
+﻿规则编号,规则名称,质量维度,表名,字段,严重级别,判定条件,阈值与容差依据,检查行数,命中行数,命中率%,规则得分,修复建议,版本
+C01,订单客户编号缺失,完整性,orders,customer_id,高,customer_id IS NULL,必填性来自 03_字段清单「是否必填=否」，但归属客户是会员分析前提,25997,1020,3.9235,96.08,从 CRM 补导客户编号或标记为『散客』，并在交易系统增加必填校验,v1
+C02,订单成本金额缺失,完整性,orders,cost_amount,中,cost_amount IS NULL,成本可由 products.cost_price×quantity 推算，缺一即毛利不可算,25997,1327,5.1044,94.9,由商品主表 cost_price×quantity 回填，并注明为推算值,v1
+C03,客户联系方式双缺失,完整性,customers,phone/email,低,phone IS NULL AND email IS NULL,两者皆空即完全不可触达,2500,41,1.64,98.36,客服补采；无法补采的标记『不可触达』，不再纳入触达类统计,v1
+C04,客户城市缺失,完整性,customers,city,低,city IS NULL,区域分析维度，缺失不计入区域汇总,2500,61,2.44,97.56,按收货地址反推城市；仍缺的标『待确认』,v1
+U01,订单行完全重复,唯一性,orders,order_id+line_no,高,"COUNT(*) BY (order_id,line_no) > 1",联合主键重复即冗余行；保留首行,25997,250,0.9616,99.04,按主键去重保留首行；在 ETL 增加幂等写入,v1
+U02,商品主键唯一,唯一性,products,product_id,高,product_id 重复,主数据主键唯一约束,400,0,0.0,100.0,维持唯一约束,v1
+U03,客户主键唯一,唯一性,customers,customer_id,高,customer_id 重复,主数据主键唯一约束,2500,0,0.0,100.0,维持唯一约束,v1
+V01,订单数量非正,有效性,orders,quantity,高,quantity <= 0,件数为正；0 与负值均为异常业务含义,25997,522,2.0079,97.99,负数为退货冲销，应改记退款表；0 数量行删除,v1
+V02,折扣率越界,有效性,orders,discount_rate,高,discount_rate < 0 OR > 1,"折扣率为减价比例，取值 [0,1]",25997,410,1.5771,98.42,"折扣率限定 [0,1]；>1 的记录回溯促销单核实",v1
+V03,成交单价非正,有效性,orders,unit_price,高,unit_price <= 0,成交单价为正；0 多为赠品或漏录,25997,265,1.0193,98.98,0 单价多为赠品/录错，需区分赠品标记与录入错误,v1
+V04,实付金额为负,有效性,orders,pay_amount,高,pay_amount < 0,实付为负即冲销，应走退款流程,25997,784,3.0157,96.98,负数实付应走退款流程，不应留在订单表,v1
+V05,渠道取值不规范,有效性,orders,channel,中,"channel NOT IN (线上,线下,小程序,电商)",以源表为准的 4 类业务渠道；含中文空格/英文/别名,25997,1587,6.1046,93.9,按 channel_map 统一为 4 类，并对交易系统加枚举校验,v1
+V06,品类取值不规范,有效性,products,category,中,category NOT IN 8 个标准品类,商品中心品类清单 8 类,400,34,8.5,91.5,建立品类映射表并回写商品中心,v1
+V07,手机号格式非法,有效性,customers,phone,中,phone NOT MATCH ^1[3-9]\d{9}$,大陆手机号 11 位,2500,77,3.08,96.92,限制 11 位手机号；10 位为漏位，需补采,v1
+V08,邮箱格式非法,有效性,customers,email,低,email NOT MATCH 常规邮箱正则,含 @ 与顶级域名,2500,55,2.2,97.8,正则校验后回写 CRM,v1
+V09,商品状态枚举非法,有效性,products,status,中,"status NOT IN (在售,停售,缺货)",商品中心枚举,400,0,0.0,100.0,枚举约束,v1
+S01,金额勾稽不平,一致性,orders,pay_amount,高,"ABS(pay_amount - ROUND(unit_price*quantity*(1-discount_rate),2)) > 0.02","0.02 元容差 = 两位小数四舍五入的最大累计误差；仅在 qty>0、单价>0、折扣∈[0,1] 的行内判定，避免与 V01/V02/V03 重复计数",24814,381,1.5354,98.46,按 unit_price×quantity×(1-discount_rate) 重算实付；差异 >0.02 元须核实,v1
+S02,成本勾稽不平,一致性,orders,cost_amount,中,ABS(cost_amount - products.cost_price*quantity) > 0.5,0.5 元容差覆盖主表成本价两位小数的乘积误差,23699,0,0.0,100.0,按 products.cost_price×quantity 校验；空值先回填再校验,v1
+S03,下单日期晚于记录创建时间,一致性,orders,order_date/created_at,高,order_date > DATE(created_at),落库时间不得早于业务发生日,25997,282,1.0847,98.92,交易系统写入时间应晚于下单时间；倒挂需校正为业务发生时间,v1
+S04,下单日期格式不统一,一致性,orders,order_date,中,order_date 非 YYYY-MM-DD,入库统一 ISO 8601,25997,792,3.0465,96.95,入库前统一转 ISO；文本日期是同比计算出错的根因,v1
+S05,注册日期格式不统一,一致性,customers,register_date,中,register_date 非 YYYY-MM-DD,同上,2500,683,27.32,72.68,统一转 ISO 并限定 YYYY-MM-DD,v1
+F01,订单客户编号无对应客户,参照完整性,orders,customer_id,高,customer_id NOT IN customers,外键必须在主表存在,24977,277,1.109,98.89,历史遗留客户需补录主数据或标注『已注销』,v1
+F02,订单商品编号无对应商品,参照完整性,orders,product_id,高,product_id NOT IN products,外键必须在主表存在,25997,515,1.981,98.02,P9999 为占位商品，须回填真实商品编号或建『其他』标准商品,v1
+F03,门店编号不在门店主数据,参照完整性,orders,store_id,中,store_id NOT IN (S01..S06),门店主数据（未提供，由数据反推）,7844,176,2.2438,97.76,S99 疑为线上占位值；应与门店主数据对齐或置空,v1
+T01,下单日期晚于基准日,及时性,orders,order_date,中,order_date > 2026-12-01,巡检基准日，晚于基准日即未来日期,25997,195,0.7501,99.25,确认为测试单/预售单则剔除，否则修正系统时间,v1
+T02,记录创建滞后超过 3 天,及时性,orders,created_at,低,created_at - order_date > 3 天,交易系统应实时落库，3 天为批量补录窗口,25997,0,0.0,100.0,交易系统应实时落库；滞后说明存在批量补录,v1

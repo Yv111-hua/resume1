@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}质量规则{% endblock %}
+{% block h1 %}质量规则清单{% endblock %}
+{% block sub %}{{ 'v2 全量口径（35 条，含退款表与客户新字段）' if ver=='v2' else 'v1 口径（26 条）' }} · 每条规则均可用 02_分析/计算脚本/dq_engine.py 复现命中{% endblock %}
+{% block body %}
+<form class="filters" method="get">
+  <select name="v" onchange="this.form.submit()">
+    <option value="v2" {{ 'selected' if ver=='v2' }}>v2 全量（35 条）</option>
+    <option value="v1" {{ 'selected' if ver=='v1' }}>v1（26 条）</option>
+  </select>
+  <select name="dim" onchange="this.form.submit()">
+    <option value="">全部维度</option>
+    {% for d in DIMS %}<option value="{{ d }}" {{ 'selected' if dim==d }}>{{ d }}</option>{% endfor %}
+  </select>
+</form>
+<div class="card">
+  <table>
+    <thead><tr><th>编号</th><th>规则</th><th>维度</th><th>表.字段</th><th>级别</th><th class="num">检查</th><th class="num">命中</th><th class="num">命中率</th><th class="num">规则分</th><th>修复建议</th></tr></thead>
+    <tbody>
+    {% for r in rules %}
+    <tr><td class="mono">{{ r.rule_id }}</td><td>{{ r.rule_name }}</td>
+      <td><span class="tag t-dim">{{ r.dim }}</span></td>
+      <td class="mono" style="font-size:12px">{{ r.table }}.{{ r.field }}</td>
+      <td><span class="tag {{ 't-high' if r.sev=='高' else ('t-mid' if r.sev=='中' else 't-low') }}">{{ r.sev }}</span></td>
+      <td class="num">{{ "{:,}".format(r.checked) }}</td><td class="num">{{ "{:,}".format(r.hits) }}</td>
+      <td class="num">{{ r.hit_rate }}%</td><td class="num">{{ r.rule_score }}</td>
+      <td class="muted" style="font-size:12px">{{ r.fix }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}字段检索{% endblock %}
+{% block h1 %}字段与证据检索{% endblock %}
+{% block sub %}一次检索同时命中「数据字典」与「问题台账」，便于把字段含义与证据放在一起看{% endblock %}
+{% block body %}
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="如：channel / 成本 / 渠道 / O202500034">
+  <button type="submit">检索</button>
+</form>
+{% if q %}
+<div class="card">
+  <h2>命中 {{ hits|length }} 条 <small>最多显示 200 条</small></h2>
+  <table>
+    <thead><tr><th>表</th><th>字段/对象</th><th>说明</th><th>证据或取值</th><th class="num">行号</th><th>规则</th></tr></thead>
+    <tbody>
+    {% for h in hits %}
+    <tr><td class="mono">{{ h['表名'] }}</td><td class="mono">{{ h['字段名'] }}</td>
+      <td>{{ h['业务含义'] }}</td><td class="muted">{{ h['取值范围或约束'] }}</td>
+      <td class="num">{{ h['行号'] if h['行号'] is defined else '' }}</td>
+      <td class="mono">{{ h['规则编号'] if h['规则编号'] is defined else '' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}
