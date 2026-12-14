@@ -9,11 +9,16 @@
 
 ---
 
-## 〇、在线演示（可直接登录）
+## 〇、GitHub 仓库与在线演示（可直接登录）
 
-- 链接：https://ae9bc2cc58166e297.app.workbuddy.host/?sharecode=HZH27IXGID
+- **GitHub 源码仓库**：https://github.com/Yv111-hua/resume1 （公开，main 分支，clone 后按第一节一键运行）
+- **在线工具（可登录）**：https://ae9bc2cc58166e297.app.workbuddy.host/?sharecode=HZH27IXGID
 - 账号：`20230001`　密码：`dq2026`
 - 建议浏览顺序：巡检总览 → 资产目录 → 质量规则 → 问题台账 → v1/v2 差异 → 人工对账
+- 静态交付导航页：`docs/index.html`（汇总登录入口、账号密码、验证状态与交付物导航）
+
+> 自动验证：`.github/workflows/verify.yml` 在每次 push 时自动 clone、`pip install flask`、启动工具，
+> 然后验证登录/鉴权/10 个页面/关键数字全部通过；人工实测记录见 `05_演示/运行与登录验证.md`。
 
 ## 一、十分钟上手
 

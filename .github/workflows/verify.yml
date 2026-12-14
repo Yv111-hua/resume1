@@ -1,0 +1,64 @@
+name: 运行与登录验证
+
+# 每次 push 自动证明：clone 下来装一个 Flask 就能跑、账号密码能登录、10 个页面都能打开。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖（仅 Flask）
+        run: pip install "flask>=3.0"
+
+      - name: 启动巡检工具
+        run: |
+          cd 03_应用
+          PORT=8000 python app.py > /tmp/dq_app.log 2>&1 &
+          echo $! > /tmp/dq_app.pid
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/healthz > /dev/null; then break; fi
+            sleep 1
+          done
+          cat /tmp/dq_app.log
+
+      - name: 验证登录、鉴权与全部页面
+        run: |
+          set -e
+          BASE=http://127.0.0.1:8000
+          test "$(curl -s "$BASE/healthz")" = "ok"
+          echo "[1] 未登录访问 /dashboard 应跳转登录页"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/dashboard")" = "302"
+          echo "[2] 错误密码不得建立会话"
+          curl -s -c /tmp/c.txt -b /tmp/c.txt -X POST \
+            -d 'username=20230001&password=wrong' "$BASE/login" | grep -q '账号或密码不正确'
+          echo "[3] 正确账号密码登录"
+          curl -s -c /tmp/c.txt -b /tmp/c.txt -X POST \
+            -d 'username=20230001&password=dq2026' -o /dev/null -w 'login HTTP %{http_code}\n' "$BASE/login"
+          echo "[4] 逐个打开 10 个页面"
+          for p in dashboard catalog table/orders rules issues dictionary lineage diff reconcile "search?q=channel"; do
+            code=$(curl -s -b /tmp/c.txt -o /tmp/page.html -w '%{http_code}' "$BASE/$p")
+            test "$code" = "200" || { echo "FAIL $p -> $code"; exit 1; }
+            echo "  OK /$p"
+          done
+          echo "[5] 关键数字与接口"
+          curl -s -b /tmp/c.txt "$BASE/dashboard" | grep -q 'v2 综合质量分'
+          curl -s "$BASE/api/summary" | grep -q '93.34'
+          curl -s "$BASE/api/summary"
+          echo ""
+          echo "全部通过：程序可运行、登录有效、鉴权有效、10 个页面可访问、数字口径一致。"
+
+      - name: 关闭服务
+        if: always()
+        run: kill "$(cat /tmp/dq_app.pid)" 2>/dev/null || true

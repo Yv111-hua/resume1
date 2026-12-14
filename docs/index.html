@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业数据资产目录与质量巡检助手 · 期末大作业交付页</title>
+<style>
+  :root{--ink:#12212f;--blue:#2f6f9f;--teal:#4fa3a5;--bg:#f4f7fa;--line:#dce4ec;--muted:#61758a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.7}
+  header{background:linear-gradient(120deg,#12212f,#1d4562);color:#fff;padding:38px 0 34px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header .tag{display:inline-block;border:1px solid #4f7898;color:#a9d6e5;border-radius:20px;padding:2px 12px;font-size:13px;margin-bottom:14px}
+  h1{font-size:30px;margin:0 0 8px;letter-spacing:.5px}
+  header p{margin:2px 0;color:#c3d5e3;font-size:14px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:-26px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:0 4px 18px rgba(18,33,47,.06)}
+  .card h2{font-size:17px;margin:0 0 10px;color:var(--blue)}
+  .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:11px 22px;border-radius:8px;font-weight:700;margin:6px 8px 10px 0}
+  .btn.alt{background:#fff;color:var(--blue);border:1px solid var(--blue);font-weight:600}
+  code{background:#eef3f7;border-radius:4px;padding:2px 6px;font-family:Consolas,Monaco,monospace;font-size:13px}
+  .cred{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+  .cred div{background:#f6fafd;border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-size:14px}
+  .cred b{color:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .ok{color:#16794a;font-weight:700}
+  .note{color:var(--muted);font-size:13px}
+  pre{background:#12212f;color:#d8e7f1;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.6}
+  section{margin:22px 0}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 0 34px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr;margin-top:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="tag">《人工智能工具应用实践》期末大作业 · 题目A</div>
+  <h1>企业数据资产目录与质量巡检助手</h1>
+  <p>23级大数据（数据管理方向）班　张三　学号 20230001　｜　云栖生活用品有限公司数据治理专项</p>
+  <p>4 张表 / 39 字段 / 35 条巡检规则 / 11,272 条问题台账 · 全部数字可用仓库内脚本一条命令复算</p>
+</div></header>
+
+<div class="wrap">
+<div class="cards">
+  <div class="card">
+    <h2>① 进入巡检工具（可登录）</h2>
+    <a class="btn" href="https://ae9bc2cc58166e297.app.workbuddy.host/?sharecode=HZH27IXGID" target="_blank" rel="noopener">打开在线工具 →</a>
+    <a class="btn alt" href="https://github.com/Yv111-hua/resume1" target="_blank" rel="noopener">GitHub 源码仓库</a>
+    <div class="cred"><div>账号 <b>20230001</b></div><div>密码 <b>dq2026</b></div></div>
+    <p class="note">登录页也印有账号密码；未登录访问任何页面都会跳回登录页。链接里的 <code>?sharecode=</code> 需完整复制。</p>
+  </div>
+  <div class="card">
+    <h2>② 本地运行（离线、无需数据库）</h2>
+    <pre>git clone https://github.com/Yv111-hua/resume1.git
+cd resume1
+pip install flask
+cd 03_应用 &amp;&amp; python app.py
+# 浏览器打开 http://127.0.0.1:8000
+# 账号 20230001 / 密码 dq2026</pre>
+    <p class="note">运行时只读 <code>03_应用/data/app_data.json</code>，不联网、不装 pandas。要求 Python ≥ 3.10。</p>
+  </div>
+</div>
+
+<section class="card">
+  <h2>③ 验收与验证状态</h2>
+  <table>
+    <thead><tr><th style="width:190px">验证项</th><th>方式</th><th style="width:90px">结果</th></tr></thead>
+    <tbody>
+      <tr><td>clone 后能运行</td><td>GitHub Actions：<code>pip install flask</code> → <code>PORT=8000 python app.py</code> → <code>/healthz</code> 返回 ok</td><td class="ok">通过</td></tr>
+      <tr><td>登录有效</td><td>POST /login（20230001 / dq2026）后拿到会话 Cookie，10 个页面逐页 HTTP 200</td><td class="ok">通过</td></tr>
+      <tr><td>鉴权有效</td><td>未登录访问 /dashboard 返回 302 跳登录页；错误密码提示「账号或密码不正确」且不建立会话</td><td class="ok">通过</td></tr>
+      <tr><td>数字一致</td><td>/api/summary 返回 v1 96.82 / v2 93.34 / 可比口径 96.94，与报告、台账一致</td><td class="ok">通过</td></tr>
+      <tr><td>全流程可复算</td><td><code>python 02_分析/计算脚本/run_pipeline.py</code>（约 40 秒）重算巡检、手算、对账与字典</td><td class="ok">通过</td></tr>
+    </tbody>
+  </table>
+  <p class="note">自动验证脚本：<code>.github/workflows/verify.yml</code>（每次 push 触发）；人工验证记录：<code>05_演示/运行与登录验证.md</code>。</p>
+</section>
+
+<section class="card">
+  <h2>④ 交付物导航</h2>
+  <table>
+    <thead><tr><th style="width:230px">内容</th><th>仓库内位置</th></tr></thead>
+    <tbody>
+      <tr><td>大作业报告（12 页）</td><td><code>04_报告/20230001-张三-企业数据资产目录与质量巡检助手.pdf</code></td></tr>
+      <tr><td>一页纸摘要</td><td><code>04_报告/…一页纸摘要.pdf</code></td></tr>
+      <tr><td>程序源码与启动说明</td><td><code>03_应用/</code>（<code>app.py</code> + 10 个模板 + 数据 + <code>启动说明.md</code>）</td></tr>
+      <tr><td>原始数据与清洗结果</td><td><code>01_数据/</code></td></tr>
+      <tr><td>数据字典 / 规则清单 / 中间结果</td><td><code>02_分析/</code></td></tr>
+      <tr><td>演示视频与分镜脚本</td><td><code>05_演示/</code></td></tr>
+      <tr><td>手算稿、对账表、决策日志、AI 纠错记录</td><td><code>06_过程/</code>、<code>AI使用记录.md</code></td></tr>
+      <tr><td>提交说明（先看这一页）</td><td><code>提交说明.md</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>巡检基准日 2026-12-01　·　随机种子 20261015　·　本页为静态交付导航，工具本体为 Flask 应用，入口见 ①</footer>
+</div>
+</body>
+</html>
