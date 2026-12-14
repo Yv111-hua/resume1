@@ -12,6 +12,7 @@
 ## 〇、GitHub 仓库与在线演示（可直接登录）
 
 - **GitHub 源码仓库**：https://github.com/Yv111-hua/resume1 （公开，main 分支，clone 后按第一节一键运行）
+  ![运行与登录验证](https://github.com/Yv111-hua/resume1/actions/workflows/verify.yml/badge.svg)
 - **在线工具（可登录）**：https://ae9bc2cc58166e297.app.workbuddy.host/?sharecode=HZH27IXGID
 - 账号：`20230001`　密码：`dq2026`
 - 建议浏览顺序：巡检总览 → 资产目录 → 质量规则 → 问题台账 → v1/v2 差异 → 人工对账
